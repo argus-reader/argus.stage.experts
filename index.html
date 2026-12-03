@@ -257,7 +257,7 @@ input[type=range].risk-slider::-moz-range-thumb{width:18px;height:18px;backgroun
     <div id="reset-fields" style="display:none;">
       <p style="font-size:11px;color:var(--text-muted);line-height:1.6;margin-bottom:20px;">Enter your new password below. Once updated, return to <strong>Reader Login</strong> to sign in.</p>
       <label class="field-label" for="reset-password">New Password</label>
-      <input class="field-input" type="password" id="reset-password" placeholder="Create a new password (min. 8 characters)" autocomplete="off" style="margin-bottom:4px;">
+      <input class="field-input" type="password" id="reset-password" placeholder="Create a new password (min. 10 characters)" autocomplete="off" style="margin-bottom:4px;">
       <p style="font-size:10px;color:var(--text-dim);margin-bottom:20px;">Choose a password you will remember.</p>
       <button class="btn-primary" id="btn-reset" onclick="doResetPassword()">Set New Password &rarr;</button>
       <div style="text-align:center;margin-top:12px;">
@@ -640,7 +640,8 @@ let vfTestAnswer = null;
 function ts(){ return new Date().toLocaleString('en-AU', { timeZone: 'Australia/Melbourne', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12: false }); }
 
 document.addEventListener('DOMContentLoaded', async function(){
-  document.getElementById('case-count-display').textContent = 480+480;
+  var countEl = document.getElementById('case-count-display');   // element may not exist
+  if(countEl) countEl.textContent = 480+480;
   buildTicks();
   buildTicksFor('slider-ticks-struct');
   var emailEl = document.getElementById('reader-email');
@@ -1600,8 +1601,8 @@ async function doResetPassword(){
   var succ    = document.getElementById('login-success');
   var btn     = document.getElementById('btn-reset');
 
-  if(!newPass || newPass.length < 8){
-    err.textContent = 'Password must be at least 8 characters.';
+  if(!newPass || newPass.length < 10){
+    err.textContent = 'Password must be at least 10 characters.';
     err.style.display='block'; return;
   }
 

@@ -656,8 +656,11 @@ document.addEventListener('DOMContentLoaded', async function(){
   }
 });
 
-function buildTicks(){
-  var c=document.getElementById('slider-ticks');
+function buildTicks(){ buildTicksFor('slider-ticks'); }
+
+function buildTicksFor(id){
+  var c=document.getElementById(id);
+  if(!c) return;
   for(var i=0;i<=20;i++){
     var t=document.createElement('span');
     t.style.left=(i*5)+'%';

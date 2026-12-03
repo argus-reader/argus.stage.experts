@@ -1,0 +1,17 @@
+# Credentials and local config
+.env
+.env.*
+*.key
+
+# Database dumps / seeds (may contain personal data)
+*.sql.bak
+data.sql
+seed.sql
+*.csv
+
+# Study material: never publish
+*.pdf
+case_key*
+
+# OS
+.DS_Store

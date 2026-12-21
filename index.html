@@ -1482,13 +1482,14 @@ function exportCSV(silent){
   ];
   ['A','B'].forEach(function(sess){
     rows.push(['--- SESSION '+sess+' ---']);
-    rows.push(['Case ID', 'GVFD Likelihood (%)', 'Session Start','Case Start','Submitted']);
+    rows.push(['Case ID', 'Case File', 'GVFD Likelihood (%)', 'Session Start','Case Start','Submitted']);
     SESSIONS[sess].forEach(function(c){
       var r=responses[sess][c.id];
+      var caseFile = (c.filename || '').replace(/\.pdf$/i, '');   // the real CASE_XXX shown at this position
       if(r){
-        rows.push([c.id, r.score, r.sessionStart||'', r.caseStart||'', r.timestamp]);
+        rows.push([c.id, caseFile, r.score, r.sessionStart||'', r.caseStart||'', r.timestamp]);
       }
-      else { rows.push([c.id,'NOT ASSESSED','','','']); }
+      else { rows.push([c.id, caseFile, 'NOT ASSESSED','','','']); }
     });
     rows.push([]);
   });
